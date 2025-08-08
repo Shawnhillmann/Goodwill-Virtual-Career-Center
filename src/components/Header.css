@@ -1,0 +1,336 @@
+.header {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--goodwill-blue);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--dark-gray);
+  transition: transform var(--transition-normal);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  margin-right: var(--spacing-sm);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--goodwill-blue);
+  line-height: 1.2;
+}
+
+.logo-subtitle {
+  font-size: var(--font-size-small);
+  color: var(--gray);
+  font-weight: 500;
+}
+
+/* Desktop Navigation */
+.nav-desktop {
+  display: flex;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-lg);
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--dark-gray);
+  font-weight: 500;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--goodwill-blue);
+  background-color: var(--light-gray);
+}
+
+.nav-link.active {
+  color: var(--goodwill-blue);
+  background-color: var(--light-gray);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background-color: var(--goodwill-blue);
+  border-radius: 2px;
+}
+
+/* Accessibility Controls */
+.accessibility-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.accessibility-btn {
+  background: none;
+  border: none;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  color: var(--gray);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.accessibility-btn:hover {
+  background-color: var(--light-gray);
+  color: var(--goodwill-blue);
+}
+
+.accessibility-btn:focus {
+  outline: 3px solid var(--goodwill-blue);
+  outline-offset: 2px;
+}
+
+/* Accessibility Menu */
+.accessibility-menu-container {
+  position: relative;
+}
+
+.accessibility-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-md);
+  min-width: 200px;
+  z-index: 1000;
+  margin-top: var(--spacing-sm);
+}
+
+.menu-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.menu-item:last-child {
+  margin-bottom: 0;
+}
+
+.menu-item label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+  color: var(--dark-gray);
+}
+
+.menu-select {
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background: var(--white);
+}
+
+.menu-select:focus {
+  outline: 2px solid var(--goodwill-blue);
+  border-color: var(--goodwill-blue);
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  font-weight: normal !important;
+  margin-bottom: 0 !important;
+}
+
+.menu-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--goodwill-blue);
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  color: var(--gray);
+  transition: all var(--transition-normal);
+}
+
+.mobile-menu-btn:hover {
+  background-color: var(--light-gray);
+  color: var(--goodwill-blue);
+}
+
+/* Mobile Navigation */
+.nav-mobile {
+  display: none;
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--light-gray);
+}
+
+.nav-list-mobile {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link-mobile {
+  display: block;
+  text-decoration: none;
+  color: var(--dark-gray);
+  font-weight: 500;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-normal);
+  margin-bottom: var(--spacing-sm);
+}
+
+.nav-link-mobile:hover {
+  color: var(--goodwill-blue);
+  background-color: var(--light-gray);
+}
+
+.nav-link-mobile.active {
+  color: var(--goodwill-blue);
+  background-color: var(--light-gray);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none;
+  }
+  
+  .mobile-menu-btn {
+    display: flex;
+  }
+  
+  .nav-mobile {
+    display: block;
+  }
+  
+  .logo-title {
+    font-size: var(--font-size-large);
+  }
+  
+  .logo-subtitle {
+    font-size: 12px;
+  }
+  
+  .logo-icon {
+    font-size: 2rem;
+  }
+  
+  .accessibility-controls {
+    gap: var(--spacing-xs);
+  }
+  
+  .accessibility-btn {
+    padding: var(--spacing-xs);
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: var(--spacing-sm) 0;
+  }
+  
+  .logo-icon {
+    font-size: 1.5rem;
+    margin-right: var(--spacing-xs);
+  }
+  
+  .logo-title {
+    font-size: var(--font-size-base);
+  }
+  
+  .logo-subtitle {
+    font-size: 10px;
+  }
+  
+  .accessibility-menu {
+    right: -50px;
+    min-width: 180px;
+  }
+}
+
+/* High Contrast Mode */
+.high-contrast .header {
+  background: var(--high-contrast-bg);
+  border-bottom-color: var(--high-contrast-accent);
+}
+
+.high-contrast .logo-title {
+  color: var(--high-contrast-accent);
+}
+
+.high-contrast .nav-link,
+.high-contrast .nav-link-mobile {
+  color: var(--high-contrast-text);
+}
+
+.high-contrast .nav-link:hover,
+.high-contrast .nav-link-mobile:hover,
+.high-contrast .nav-link.active,
+.high-contrast .nav-link-mobile.active {
+  color: var(--high-contrast-accent);
+  background-color: var(--high-contrast-bg);
+}
+
+.high-contrast .accessibility-btn {
+  color: var(--high-contrast-text);
+}
+
+.high-contrast .accessibility-btn:hover {
+  color: var(--high-contrast-accent);
+  background-color: var(--high-contrast-bg);
+}
